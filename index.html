@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171820">
+  <meta name="description" content="전지용의 브랜드, 웹, 그래픽 디자인 포트폴리오">
+  <title>전지용 | Visual Design Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="inner header_wrap">
+      <a class="logo" href="#home">JEON JIYONG <span>· PORTFOLIO 2026</span></a>
+      <nav aria-label="주요 메뉴">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#artwork">Artwork</a></li>
+        </ul>
+      </nav>
+      <a class="contact-btn" href="#contact">Contact</a>
+      <button class="menu-toggle" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <button class="mobile-close-btn" id="mobile-close-btn" type="button" aria-label="메뉴 닫기">×</button>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Portfolio</a></li>
+      <li><a href="#artwork">Artwork</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="main_banner" id="home" aria-label="메인 비주얼">
+      <div class="hero-placeholder" role="img" aria-label="메인 영상 또는 이미지 삽입 자리">
+        <div class="hero-placeholder__label">
+          <span>MAIN SHOWREEL · VIDEO SLOT</span>
+          <strong>영상이 화면 전체를 채우는 자리</strong>
+          <small>준비한 메인 영상을 여기에 연결하세요</small>
+        </div>
+        <span class="hero-film-mark" aria-hidden="true">JY<br><small>2026</small></span>
+        <span class="hero-timecode">00:00&nbsp; / &nbsp;00:30</span>
+      </div>
+      <div class="banner_content inner">
+        <p class="hero-kicker">BRAND &nbsp;·&nbsp; WEB &nbsp;·&nbsp; GRAPHIC &nbsp;·&nbsp; MOTION</p>
+        <h1>MAKE IT<br><em>MATTER.</em></h1>
+        <p class="hero-intro">브랜드의 분위기를 발견하고<br>웹과 콘텐츠의 언어로 연결합니다.</p>
+        <div class="stats" aria-label="디자인 작업 분야">
+          <div class="stat"><strong>01</strong><p>Brand</p></div>
+          <div class="stat"><strong>02</strong><p>Web</p></div>
+          <div class="stat"><strong>03</strong><p>Artwork</p></div>
+          <div class="stat"><strong>04</strong><p>Motion</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <section id="about" class="about-files" aria-labelledby="about-title">
+      <div class="inner about-files__layout">
+        <div class="about-files__profile">
+          <div class="profile-card-stage">
+            <div class="badge-hanger">
+              <div class="badge-swing">
+                <span class="badge-ribbon" aria-hidden="true"><span class="badge-ribbon__flat">JEON JIYONG</span></span>
+                <span class="badge-clip" aria-hidden="true"></span>
+                <button class="profile-card" type="button" aria-label="프로필 카드 뒷면 보기" aria-pressed="false">
+                  <span class="profile-card__face profile-card__front">
+                    <span class="profile-photo-art" role="img" aria-label="전지용 프로필 사진"></span>
+                  </span>
+                  <span class="profile-card__face profile-card__back" aria-hidden="true">
+                    <span class="profile-card__back-header">PORTFOLIO 2026</span>
+                    <span class="profile-card__back-content">
+                      <strong>JEON JIYONG</strong>
+                      <small class="profile-card__name-ko">전지용</small>
+                      <span class="profile-card__role">Visual Designer</span>
+                      <span class="profile-card__accent" aria-hidden="true"><i></i></span>
+                      <span class="profile-card__contact-list">
+                        <span class="profile-card__contact"><b>P</b><span>01051613161</span></span>
+                        <span class="profile-card__contact"><b>M</b><span>ckrgksehdwn@naver.com</span></span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <p class="profile-card-hint">click here <span aria-hidden="true">↑</span></p>
+            <a class="resume-folder" href="./resume.pdf" target="_blank" rel="noopener noreferrer" title="resume.pdf 파일을 추가하면 새 탭에서 열립니다" aria-label="이력서 보기">
+              <span class="resume-folder__icon" aria-hidden="true"></span>
+              <span class="resume-folder__label">이력서 보기</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-files__stage" data-file-carousel role="region" aria-roledescription="carousel" aria-label="전지용 포트폴리오 소개 파일" tabindex="0">
+          <div class="about-files__status">
+            <span class="about-files__count" aria-live="polite" aria-atomic="true"><strong data-file-current>1</strong><span>/4</span></span>
+            <button class="about-files__toggle" type="button" data-file-toggle aria-label="자동 넘김 일시정지" title="자동 넘김 일시정지"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
+
+          <div class="about-files__stack">
+            <article class="about-file is-active" data-file-slide aria-labelledby="about-title" aria-hidden="false">
+              <div class="about-file__header"><span class="about-file__number">01.</span><h1 class="about-file__title" id="about-title">About</h1></div>
+              <div class="about-file__rule" aria-hidden="true"></div>
+              <div class="about-file__text">
+                <p>안녕하세요, 전지용입니다. 브랜드마다 가진 고유한 분위기를 발견하고, 웹과 콘텐츠에 어울리는 시각 언어로 표현합니다.</p>
+                <p>프로젝트의 목적과 분위기를 먼저 살피고, 매체에 맞는 표현으로 일관된 경험을 만듭니다.</p>
+                <p>웹사이트부터 포스터, 카드뉴스, 숏폼까지 매체에 맞는 방식으로 작업합니다.</p>
+              </div>
+            </article>
+
+            <article class="about-file" data-file-slide aria-labelledby="brand-file-title" aria-hidden="true" inert>
+              <div class="about-file__header"><span class="about-file__number">02.</span><h2 class="about-file__title" id="brand-file-title">Brand</h2></div>
+              <div class="about-file__rule" aria-hidden="true"></div>
+              <div class="about-file__text">
+                <p>브랜드의 콘셉트와 개성을 시각적으로 정리합니다.</p>
+                <p>로고와 색상, 캐릭터를 하나의 분위기로 연결하고 다양한 응용 디자인으로 확장합니다.</p>
+              </div>
+            </article>
+
+            <article class="about-file" data-file-slide aria-labelledby="web-file-title" aria-hidden="true" inert>
+              <div class="about-file__header"><span class="about-file__number">03.</span><h2 class="about-file__title" id="web-file-title">Web</h2></div>
+              <div class="about-file__rule" aria-hidden="true"></div>
+              <div class="about-file__text">
+                <p>브랜드 경험을 웹 화면과 사용자 흐름으로 연결합니다.</p>
+                <p>정보가 잘 읽히는 구조와 브랜드에 어울리는 화면을 설계합니다.</p>
+              </div>
+            </article>
+
+            <article class="about-file" data-file-slide aria-labelledby="contents-file-title" aria-hidden="true" inert>
+              <div class="about-file__header"><span class="about-file__number">04.</span><h2 class="about-file__title" id="contents-file-title">Contents</h2></div>
+              <div class="about-file__rule" aria-hidden="true"></div>
+              <div class="about-file__text">
+                <p>포스터, 카드뉴스, 숏폼 콘텐츠를 제작합니다.</p>
+                <p>각 매체의 형식에 맞춰 메시지와 시각 요소를 구성합니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="inner">
+        <div class="title project-header">
+          <div><p class="section-label">SELECTED BRAND PROJECT</p><h2 id="projects-title"><img class="project-brand-logo" src="./guide/assets/molly-logo.png" alt="MOLLY 로고"></h2></div>
+          <p class="project-intro">MOLLY 웹사이트와 브랜드 이북, 웹 디자인 가이드를 모았습니다.</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-item" id="molly-website">
+            <div class="project-thumb"><div class="thumb-inner"><img src="./guide/assets/molly/main-hero.jpg" alt="MOLLY 메인 비주얼로 사용한 멜론 디저트 이미지" loading="lazy"></div></div>
+            <div class="project-info">
+              <span>01 — WEBSITE</span>
+              <h3>MOLLY<br>Website</h3>
+              <p>MOLLY의 이야기를 담았습니다.</p>
+              <a href="https://gd316.github.io/MOLLY/" class="btn-view" target="_blank" rel="noreferrer">MOLLY 사이트 보기 <span class="arrow-button" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="project-item" id="molly-ebook" aria-labelledby="molly-ebook-title">
+            <div class="project-thumb">
+              <div class="thumb-inner"><img src="./images/molly-ebook/page-01.png" width="1684" height="1190" alt="MOLLY 브랜드 프로젝트 메인 표지" loading="lazy"></div>
+            </div>
+            <div class="project-info">
+              <span>02 — BRAND PROJECT</span>
+              <h3 id="molly-ebook-title">MOLLY<br>E-book</h3>
+              <p>브랜드 기획부터 캐릭터와 굿즈 목업까지 담았습니다.</p>
+              <a href="./molly-ebook.html" class="btn-view">브랜드 이북 펼치기 <span class="arrow-button" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="project-item project-item--web-guide" id="molly-guide">
+            <div class="project-info">
+              <span>03 — WEB GUIDE</span>
+              <h3>Web Design Guide</h3>
+              <p>웹사이트에 적용한 색상·서체·UI 규칙을 정리했습니다.</p>
+            </div>
+            <div class="web-guide-carousel" data-web-guide-carousel role="region" aria-roledescription="carousel" aria-label="MOLLY 웹 디자인 가이드 10장" tabindex="0">
+              <div class="web-guide-stack" data-web-guide-stack>
+                <figure class="web-guide-page" data-web-guide-slide data-page="1" data-stack-depth="0" aria-hidden="false">
+                  <img src="./guide/assets/group-25-cover.png" alt="웹 가이드 1장: MOLLY 메인 페이지의 Header, Main Video, Main Banner 배치 설명" loading="eager">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="2" data-stack-depth="1" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-02.png" alt="웹 가이드 2장: 추천 메뉴와 디저트·음료 슬라이더" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="3" data-stack-depth="2" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-03.png" alt="웹 가이드 3장: 요정 프로필과 굿즈 영역" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="4" data-stack-depth="3" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-04.png" alt="웹 가이드 4장: 팝업 스토어와 푸터 정보" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="5" data-stack-depth="4" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-05.png" alt="웹 가이드 5장: 브랜드 About Us와 멜론 농가 이야기" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="6" data-stack-depth="5" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-06.png" alt="웹 가이드 6장: 카페에서 디저트를 만드는 과정과 브랜드 편지" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="7" data-stack-depth="6" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-07.png" alt="웹 가이드 7장: 카페 매장 배치도와 고객 이동 동선" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="8" data-stack-depth="7" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-08.png" alt="웹 가이드 8장: 매장 인테리어와 찾아오는 길 안내" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="9" data-stack-depth="8" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-09.png" alt="웹 가이드 9장: 네 요정의 이야기와 멜론 숲" loading="lazy">
+                </figure>
+                <figure class="web-guide-page" data-web-guide-slide data-page="10" data-stack-depth="9" aria-hidden="true" inert>
+                  <img src="./guide/assets/a4-10.png" alt="웹 가이드 10장: 지구로 떠나는 모험, 요정 프로필, 함께하는 일상" loading="lazy">
+                </figure>
+              </div>
+              <div class="portfolio-carousel__controls web-guide-controls" role="group" aria-label="웹 가이드 페이지 넘기기">
+                <span class="portfolio-carousel__count" aria-live="polite" aria-atomic="true"><strong data-web-guide-current>01</strong><span> / 10</span></span>
+                <button class="about-files__toggle" type="button" data-web-guide-toggle aria-label="자동 넘김 일시정지" title="자동 넘김 일시정지"><span aria-hidden="true">Ⅱ</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slider-section featured-section" id="featured" aria-labelledby="featured-title">
+      <div class="inner">
+        <div class="slider-header"><h2 id="featured-title">Featured Works</h2></div>
+        <div class="featured-grid">
+          <article class="video-card featured-project"><div class="thumbnail-box aspect-wide featured-website-preview"><img src="./images/dream-witness-main.png" alt="Dream Witness 메인 배너 이미지" loading="lazy"></div><div class="info-box"><h3 class="card-title">Dream Witness</h3><a class="featured-site-link" href="https://gd316.github.io/Dream-Witness/" target="_blank" rel="noopener noreferrer">DW 사이트 보기 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="video-card"><div class="thumbnail-box aspect-wide media-placeholder"><span>FEATURED 02</span><small>Dream Witness 콘텐츠 자리</small></div><div class="info-box"><h3 class="card-title">Dream Witness Content</h3><p class="card-desc">Campaign · Poster · Card News · Motion</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="artwork" aria-labelledby="artwork-title">
+      <div class="inner">
+        <div class="title"><p class="section-label">POSTER · CARD NEWS · GRAPHIC</p><h2 id="artwork-title">Artwork</h2></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-item card-news-item">
+            <div class="card-news-carousel portfolio-carousel" role="region" aria-roledescription="carousel" aria-label="카드뉴스 5장 슬라이드" tabindex="0">
+              <div class="portfolio-carousel__viewport card-news-carousel__viewport">
+                <img class="portfolio-carousel__image" src="./images/card-news/01.png" alt="밤거리에서 이어폰을 듣는 인물과 음악 플레이어 그래픽을 담은 카드뉴스 표지" loading="lazy">
+              </div>
+              <div class="portfolio-carousel__controls" role="group" aria-label="카드뉴스 페이지 넘기기">
+                <span class="portfolio-carousel__count" aria-live="polite" aria-atomic="true"><strong data-carousel-current>01</strong><span> / 05</span></span>
+                <div class="portfolio-carousel__progress" role="progressbar" aria-label="카드뉴스 진행" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+                  <span class="is-active" data-carousel-segment></span><span data-carousel-segment></span><span data-carousel-segment></span><span data-carousel-segment></span><span data-carousel-segment></span>
+                </div>
+                <div class="portfolio-carousel__arrows">
+                  <button class="portfolio-carousel__arrow" type="button" data-carousel-previous aria-label="이전 카드뉴스" disabled><span aria-hidden="true">←</span></button>
+                  <button class="portfolio-carousel__arrow" type="button" data-carousel-next aria-label="다음 카드뉴스"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="card-info"><div class="info-text"><h3>Card News</h3><p>카드뉴스 · 5장</p></div></div>
+          </article>
+          <article class="portfolio-item"><div class="card-visual media-placeholder"><span>IMAGE 03</span><small>포스터 자리</small></div><div class="card-info"><div class="info-text"><h3>Poster</h3><p>Key visual</p></div></div></article>
+          <article class="portfolio-item"><div class="card-visual media-placeholder"><span>IMAGE 04</span><small>그래픽 작업 자리</small></div><div class="card-info"><div class="info-text"><h3>Graphic Work</h3><p>Visual design</p></div></div></article>
+          <article class="portfolio-item"><div class="card-visual media-placeholder"><span>IMAGE 05</span><small>콘텐츠 디자인 자리</small></div><div class="card-info"><div class="info-text"><h3>Content</h3><p>Social visual</p></div></div></article>
+          <article class="portfolio-item"><div class="card-visual media-placeholder"><span>IMAGE 06</span><small>추가 작업 자리</small></div><div class="card-info"><div class="info-text"><h3>Artwork</h3><p>Selected work</p></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slider-section" id="short-form" aria-labelledby="short-form-title">
+      <div class="inner">
+        <div class="slider-header"><h2 id="short-form-title">Short-form</h2><p>Vertical creative works.</p></div>
+        <div class="shorts-grid">
+          <article class="video-card shorts-card"><div class="thumbnail-box aspect-shorts shorts-video-preview"><video class="shorts-video" muted loop preload="none" playsinline tabindex="0" poster="./images/shorts/shorts-01-poster.png" aria-label="마우스를 올리면 자동 재생되는 쇼츠 영상"><source src="./videos/shorts-01.mp4" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없습니다.</video></div><div class="info-box"><h3 class="card-title">Short-form 01</h3><p class="card-desc">Motion · Edit</p></div></article>
+          <article class="video-card"><div class="thumbnail-box aspect-shorts media-placeholder"><span>VIDEO 02</span><small>세로 영상 자리</small></div><div class="info-box"><h3 class="card-title">Short-form 02</h3><p class="card-desc">Motion · Edit</p></div></article>
+          <article class="video-card"><div class="thumbnail-box aspect-shorts media-placeholder"><span>VIDEO 03</span><small>세로 영상 자리</small></div><div class="info-box"><h3 class="card-title">Short-form 03</h3><p class="card-desc">Motion · Edit</p></div></article>
+          <article class="video-card"><div class="thumbnail-box aspect-shorts media-placeholder"><span>VIDEO 04</span><small>세로 영상 자리</small></div><div class="info-box"><h3 class="card-title">Short-form 04</h3><p class="card-desc">Motion · Edit</p></div></article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section id="contact">
+    <div class="inner">
+      <p class="contact-sub">LET’S BUILD SOMETHING GREAT</p>
+      <h2 class="contact-title">새로운 시작, 함께할까요?</h2>
+      <a href="mailto:your-email@example.com" class="btn-contact"><span>Contact</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner"><p>JEON JIYONG · PORTFOLIO 2026</p><p>ALWAYS OPEN TO NEW IDEAS.</p></div>
+  </footer>
+</body>
+</html>
