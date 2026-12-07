@@ -40,15 +40,14 @@
   </div>
 
   <main>
-    <section class="main_banner" id="home" aria-label="메인 비주얼">
-      <div class="hero-placeholder" role="img" aria-label="메인 영상 또는 이미지 삽입 자리">
-        <div class="hero-placeholder__label">
-          <span>MAIN SHOWREEL · VIDEO SLOT</span>
-          <strong>영상이 화면 전체를 채우는 자리</strong>
-          <small>준비한 메인 영상을 여기에 연결하세요</small>
+    <section class="main_banner hero-scroll" id="home" aria-label="메인 비주얼">
+      <div class="hero-placeholder hero-stage" aria-hidden="true">
+        <div class="hero-frames">
+          <div class="hero-frame hero-frame--start"><img src="images/hero-slime/start.jpg" alt="" fetchpriority="high"></div>
+          <div class="hero-frame hero-frame--middle"><img src="images/hero-slime/middle.jpg" alt="" loading="eager"></div>
+          <div class="hero-frame hero-frame--end"><img src="images/hero-slime/end.jpg" alt="" loading="eager"></div>
         </div>
-        <span class="hero-film-mark" aria-hidden="true">JY<br><small>2026</small></span>
-        <span class="hero-timecode">00:00&nbsp; / &nbsp;00:30</span>
+        <div class="hero-pointer-glow"></div>
       </div>
       <div class="banner_content inner">
         <p class="hero-kicker">BRAND &nbsp;·&nbsp; WEB &nbsp;·&nbsp; GRAPHIC &nbsp;·&nbsp; MOTION</p>

@@ -266,3 +266,65 @@ if (shortsVideo) {
     shortsVideo.preload = 'metadata';
   }
 }
+
+// Full-bleed slime scene sequence: scroll position blends the three approved frames.
+(() => {
+  const hero = document.querySelector('.main_banner.hero-scroll');
+  const frames = hero ? [...hero.querySelectorAll('.hero-frame')] : [];
+  const glow = hero?.querySelector('.hero-pointer-glow');
+  if (!hero || frames.length !== 3) return;
+
+  const [startFrame, middleFrame, endFrame] = frames;
+  const clamp01 = (value) => Math.min(1, Math.max(0, value));
+  const smoothstep = (from, to, value) => {
+    const t = clamp01((value - from) / (to - from));
+    return t * t * (3 - 2 * t);
+  };
+  let frameRequest = 0;
+
+  const updateSequence = () => {
+    frameRequest = 0;
+    const rect = hero.getBoundingClientRect();
+    const scrollableDistance = Math.max(1, hero.offsetHeight - window.innerHeight);
+    const progress = clamp01(-rect.top / scrollableDistance);
+    const startOut = smoothstep(.2, .48, progress);
+    const middleIn = smoothstep(.22, .48, progress);
+    const middleOut = smoothstep(.6, .91, progress);
+
+    startFrame.style.opacity = String(1 - startOut);
+    middleFrame.style.opacity = String(middleIn * (1 - middleOut));
+    endFrame.style.opacity = String(smoothstep(.62, .92, progress));
+  };
+
+  const requestSequenceUpdate = () => {
+    if (!frameRequest) frameRequest = window.requestAnimationFrame(updateSequence);
+  };
+
+  window.addEventListener('scroll', requestSequenceUpdate, { passive: true });
+  window.addEventListener('resize', requestSequenceUpdate, { passive: true });
+  requestSequenceUpdate();
+
+  if (glow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hero.addEventListener('pointermove', (event) => {
+      const bounds = hero.getBoundingClientRect();
+      const x = (event.clientX / window.innerWidth - .5) * 8;
+      const y = (event.clientY / window.innerHeight - .5) * 8;
+      frames.forEach((frame) => {
+        const depth = Number.parseFloat(getComputedStyle(frame).getPropertyValue('--depth')) || 1;
+        frame.style.setProperty('--pointer-x', `${-x * depth}px`);
+        frame.style.setProperty('--pointer-y', `${-y * depth}px`);
+      });
+      glow.style.setProperty('--glow-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+      glow.style.setProperty('--glow-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', () => {
+      frames.forEach((frame) => {
+        frame.style.setProperty('--pointer-x', '0px');
+        frame.style.setProperty('--pointer-y', '0px');
+      });
+      glow.style.setProperty('--glow-x', '50%');
+      glow.style.setProperty('--glow-y', '48%');
+    }, { passive: true });
+  }
+})();
