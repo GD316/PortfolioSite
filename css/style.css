@@ -1256,6 +1256,7 @@ footer .inner p { font-size: 10px; letter-spacing: .1em; }
     .banner_content h1 { font-size: clamp(90px, 17vw, 160px); }
     .grid-2 { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); gap: 45px; }
     .project-item, .project-item.reverse { grid-template-columns: minmax(0, 1fr) minmax(240px, .85fr); gap: 35px; }
+    .project-item.reverse { grid-template-columns: minmax(240px, .85fr) minmax(0, 1fr); }
 }
 @media (max-width: 768px) {
     header { height: 68px; }
