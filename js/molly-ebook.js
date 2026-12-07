@@ -2,11 +2,35 @@
     const reader = document.querySelector('.molly-ebook__reader');
     if (!reader) return;
 
-    const pages = [
-        'MOLLY 브랜드 프로젝트 메인 표지', '프로젝트 백그라운드', 'SWOT 분석', '페르소나', '로고 가이드',
-        '멜론 케이크와 패키지', '에코백과 지갑 목업', '파우치 목업', '크록스 목업', '반팔 티셔츠 목업',
-        '후드 목업', '머그컵 목업', '요정 접시 목업', '키보드 목업'
-    ];
+    const editions = {
+        brand: {
+            pages: [
+                'MOLLY 브랜드 프로젝트 메인 표지', '프로젝트 백그라운드', 'SWOT 분석', '페르소나', '로고 가이드',
+                '멜론 케이크와 패키지', '에코백과 지갑 목업', '파우치 목업', '크록스 목업', '반팔 티셔츠 목업',
+                '후드 목업', '머그컵 목업', '요정 접시 목업', '키보드 목업'
+            ],
+            url: index => './images/molly-ebook/page-' + String(index + 1).padStart(2, '0') + '.png'
+        },
+        guide: {
+            pages: [
+                'MOLLY 웹사이트 메인 페이지: 헤더, 메인 영상, 메인 배너',
+                '추천 메뉴와 디저트·음료 메뉴 슬라이더',
+                '요정 프로필과 굿즈 영역',
+                '팝업 스토어 안내와 푸터',
+                'About Us와 멜론 농가 이야기',
+                '디저트 제작 과정과 브랜드 편지',
+                '카페 매장 배치도와 고객 동선',
+                '매장 인테리어와 찾아오는 길',
+                '네 요정의 이야기와 멜론 숲',
+                '지구로 떠나는 여정과 네 요정의 일상'
+            ],
+            url: index => index === 0
+                ? './guide/assets/group-25-cover.png'
+                : './guide/assets/a4-' + String(index + 1).padStart(2, '0') + '.png'
+        }
+    };
+    const edition = editions[reader.dataset.ebookEdition] || editions.brand;
+    const pages = edition.pages;
     const book = reader.querySelector('.molly-ebook__book');
     const page = reader.querySelector('[data-ebook-page]');
     const sheet = reader.querySelector('[data-ebook-sheet]');
@@ -14,6 +38,7 @@
     const previous = reader.querySelectorAll('[data-ebook-previous]');
     const next = reader.querySelectorAll('[data-ebook-next]');
     const counter = reader.querySelector('[data-ebook-count]');
+    const total = reader.querySelector('[data-ebook-total]');
     const fullscreen = reader.querySelector('[data-ebook-fullscreen]');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0;
@@ -23,7 +48,7 @@
     sheet.hidden = true;
 
     const pageNumber = index => String(index + 1).padStart(2, '0');
-    const pageUrl = index => './images/molly-ebook/page-' + pageNumber(index) + '.png';
+    const pageUrl = index => edition.url(index);
     const show = index => {
         page.src = pageUrl(index);
         page.alt = pages[index];
@@ -37,6 +62,7 @@
             available[available.length - 1].focus({ preventScroll: true });
         }
         counter.textContent = pageNumber(current);
+        total.textContent = String(pages.length);
         for (const index of [current - 1, current + 1]) {
             if (index >= 0 && index < pages.length) new Image().src = pageUrl(index);
         }
