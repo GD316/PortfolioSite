@@ -52,7 +52,6 @@
     object-fit: contain;
     background: #fff8ed;
 }
-.molly-ebook__page--cover { object-fit: cover; }
 
 .molly-ebook__sheet {
     z-index: 1;
