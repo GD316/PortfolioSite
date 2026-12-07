@@ -13,6 +13,7 @@
         },
         guide: {
             pages: [
+                'MOLLY 웹사이트 메뉴를 보여주는 노트북 표지',
                 'MOLLY 웹사이트 메인 페이지: 헤더, 메인 영상, 메인 배너',
                 '추천 메뉴와 디저트·음료 메뉴 슬라이더',
                 '요정 프로필과 굿즈 영역',
@@ -25,8 +26,10 @@
                 '지구로 떠나는 여정과 네 요정의 일상'
             ],
             url: index => index === 0
-                ? './guide/assets/group-25-cover.png'
-                : './guide/assets/a4-' + String(index + 1).padStart(2, '0') + '.png'
+                ? './images/molly-guide-cover.png'
+                : index === 1
+                    ? './guide/assets/group-25-cover.png'
+                    : './guide/assets/a4-' + String(index).padStart(2, '0') + '.png'
         }
     };
     const edition = editions[reader.dataset.ebookEdition] || editions.brand;
@@ -52,6 +55,7 @@
     const show = index => {
         page.src = pageUrl(index);
         page.alt = pages[index];
+        page.classList.toggle('molly-ebook__page--cover', reader.dataset.ebookEdition === 'guide' && index === 0);
     };
     const update = () => {
         const focused = document.activeElement;
@@ -135,5 +139,6 @@
     document.addEventListener('fullscreenchange', () => {
         fullscreen.setAttribute('aria-label', document.fullscreenElement === reader ? '전체 화면 종료' : '전체 화면으로 보기');
     });
+    show(current);
     update();
 })();
