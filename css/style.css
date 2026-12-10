@@ -1185,6 +1185,8 @@ section { padding: clamp(86px, 10vw, 150px) max(5vw, calc((100vw - 1440px)/2)); 
 .portfolio-item:nth-child(2) .card-visual { background-color: #d6ed65; }
 .portfolio-item:nth-child(3) .card-visual { background-color: #b8cfe0; }
 .portfolio-item:nth-child(4) .card-visual { background-color: #efb8a1; }
+.portfolio-item--poster-somne .card-visual { background-color: #21161b; }
+.portfolio-item--poster-somne .card-visual img { object-fit: contain; }
 .portfolio-item:nth-child(5) .card-visual { background-color: #c9bbff; }
 .portfolio-item:nth-child(6) .card-visual { background-color: #e5dfc9; }
 .card-visual.media-placeholder::before { content: ""; position: absolute; inset: 11%; border: 1px solid rgba(37,36,46,.22); border-radius: 48%; transform: rotate(-14deg); }
