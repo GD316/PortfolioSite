@@ -127,3 +127,22 @@
 .molly-ebook__reader:fullscreen .molly-ebook__book {
     width: min(100%, calc((100dvh - 130px) * 1.4151));
 }
+
+@media (max-width: 600px) {
+    .molly-ebook-page__main { padding: 14px; }
+    .molly-ebook-page__heading { margin-bottom: 14px; }
+    .molly-ebook-page__heading h1 { font-size: clamp(23px, 7vw, 32px); }
+    .molly-ebook__reader { padding: 12px; border-radius: 18px; }
+    .molly-ebook__stage { padding: 0 3px 7px; }
+    .molly-ebook__controls { gap: 9px; margin-top: 12px; }
+    .molly-ebook__button { width: 40px; height: 40px; }
+    .molly-ebook__hint { margin-top: 11px; font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+    .molly-ebook-page__main { padding: 10px; }
+    .molly-ebook__reader { padding: 9px; border-radius: 14px; }
+    .molly-ebook__controls { gap: 6px; }
+    .molly-ebook__button { width: 36px; height: 36px; }
+    .molly-ebook__fullscreen { margin-left: 0; }
+}

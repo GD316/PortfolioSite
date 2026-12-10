@@ -1,20 +1,33 @@
-const menuButton = document.getElementById('mobile-menu-btn');
-const closeButton = document.getElementById('mobile-close-btn');
-const mobileNav = document.getElementById('mobile-nav');
+const siteMenuToggle = document.querySelector('[data-site-menu-toggle]');
+const siteMenu = document.querySelector('[data-site-menu]');
 
-function setMenuOpen(isOpen) {
-  if (!menuButton || !mobileNav) return;
-  menuButton.classList.toggle('active', isOpen);
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  mobileNav.classList.toggle('active', isOpen);
-  mobileNav.setAttribute('aria-hidden', String(!isOpen));
-  document.body.classList.toggle('menu-open', isOpen);
+function setSiteMenuOpen(isOpen) {
+  if (!siteMenuToggle || !siteMenu) return;
+  siteMenuToggle.setAttribute('aria-expanded', String(isOpen));
+  siteMenuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+  siteMenuToggle.querySelector('.site-menu-trigger__icon').textContent = isOpen ? '×' : '+';
+  siteMenu.classList.toggle('is-open', isOpen);
+  siteMenu.setAttribute('aria-hidden', String(!isOpen));
+  if (isOpen) siteMenu.querySelector('.site-menu-overlay__link')?.focus({ preventScroll: true });
+  else siteMenuToggle.focus({ preventScroll: true });
 }
 
-menuButton?.addEventListener('click', () => setMenuOpen(true));
-closeButton?.addEventListener('click', () => setMenuOpen(false));
-mobileNav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => setMenuOpen(false));
+siteMenuToggle?.addEventListener('click', () => {
+  setSiteMenuOpen(siteMenuToggle.getAttribute('aria-expanded') !== 'true');
+});
+siteMenu?.querySelectorAll('.site-menu-overlay__link').forEach((link) => {
+  link.addEventListener('click', () => setSiteMenuOpen(false));
+});
+document.addEventListener('pointerdown', (event) => {
+  const isOpen = siteMenuToggle?.getAttribute('aria-expanded') === 'true';
+  if (isOpen && !siteMenuToggle.contains(event.target) && !siteMenu?.contains(event.target)) {
+    setSiteMenuOpen(false);
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && siteMenuToggle?.getAttribute('aria-expanded') === 'true') {
+    setSiteMenuOpen(false);
+  }
 });
 
 const profileCard = document.querySelector('.profile-card');
@@ -239,12 +252,14 @@ const initAboutFileCarousel = () => {
 
 initAboutFileCarousel();
 
-const shortsCard = document.querySelector('.shorts-card');
-const shortsVideo = shortsCard?.querySelector('.shorts-video');
+const shortsCards = document.querySelectorAll('.shorts-card');
 const hoverPlayback = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if (shortsVideo) {
+shortsCards.forEach((shortsCard) => {
+  const shortsVideo = shortsCard.querySelector('.shorts-video');
+  if (!shortsVideo) return;
+
   if (hoverPlayback.matches && !reducedMotion.matches) {
     const playShortPreview = () => {
       shortsVideo.muted = true;
@@ -265,66 +280,367 @@ if (shortsVideo) {
     shortsVideo.controls = true;
     shortsVideo.preload = 'metadata';
   }
-}
+});
 
-// Full-bleed slime scene sequence: scroll position blends the three approved frames.
+// Scrub the hero gesture with page scroll and apply a pointer-following refraction effect.
 (() => {
   const hero = document.querySelector('.main_banner.hero-scroll');
-  const frames = hero ? [...hero.querySelectorAll('.hero-frame')] : [];
-  const glow = hero?.querySelector('.hero-pointer-glow');
-  if (!hero || frames.length !== 3) return;
+  const video = hero?.querySelector('.hero-scroll-video');
+  const stage = hero?.querySelector('.hero-stage');
+  const lens = hero?.querySelector('.hero-pointer-lens');
+  if (!hero || !video || !stage) return;
 
-  const [startFrame, middleFrame, endFrame] = frames;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  video.preload = 'auto';
+  video.pause();
+  let renderFrame = 0;
+  let scrollFrame = 0;
+  let seekFrame = 0;
+  let targetTime = 0;
+  let pointerInside = false;
+  let pointerX = 0.5;
+  let pointerY = 0.5;
+  const context = lens?.getContext('2d', { alpha: true });
+  const buffer = context ? document.createElement('canvas') : null;
+  const bufferContext = buffer?.getContext('2d', { alpha: false, willReadFrequently: true });
+  const sourcePatch = context ? document.createElement('canvas') : null;
+  const sourcePatchContext = sourcePatch?.getContext('2d', { alpha: false });
+  const warpedPatch = context ? document.createElement('canvas') : null;
+  const warpedContext = warpedPatch?.getContext('2d', { alpha: true, willReadFrequently: true });
   const clamp01 = (value) => Math.min(1, Math.max(0, value));
-  const smoothstep = (from, to, value) => {
-    const t = clamp01((value - from) / (to - from));
+
+  const resizeLens = () => {
+    if (!lens || !context) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 1.25);
+    lens.width = Math.max(1, Math.round(stage.clientWidth * scale));
+    lens.height = Math.max(1, Math.round(stage.clientHeight * scale));
+    if (buffer) {
+      buffer.width = lens.width;
+      buffer.height = lens.height;
+    }
+    renderLens();
+  };
+
+  const renderLens = () => {
+    const sourceMedia = video.readyState >= 2 && video.videoWidth ? video : null;
+    if (!context || !bufferContext || !sourcePatch || !sourcePatchContext || !warpedPatch || !warpedContext || !lens.width || !pointerInside || !sourceMedia) {
+      context?.clearRect(0, 0, lens?.width || 0, lens?.height || 0);
+      return;
+    }
+    const width = lens.width;
+    const height = lens.height;
+    const sourceWidth = sourceMedia.videoWidth || sourceMedia.naturalWidth;
+    const sourceHeight = sourceMedia.videoHeight || sourceMedia.naturalHeight;
+    const scale = Math.max(width / sourceWidth, height / sourceHeight);
+    const drawnWidth = sourceWidth * scale;
+    const drawnHeight = sourceHeight * scale;
+    const cropX = (drawnWidth - width) / 2 / scale;
+    const cropY = (drawnHeight - height) / 2 / scale;
+    const cropWidth = width / scale;
+    const cropHeight = height / scale;
+    bufferContext.clearRect(0, 0, width, height);
+    bufferContext.drawImage(sourceMedia, cropX, cropY, cropWidth, cropHeight, 0, 0, width, height);
+    context.clearRect(0, 0, width, height);
+
+    const centerX = pointerX * width;
+    const centerY = pointerY * height;
+    const radius = Math.min(width, height) * 0.15;
+    const diameter = Math.max(2, Math.ceil(radius * 2));
+    if (sourcePatch.width !== diameter || sourcePatch.height !== diameter) {
+      sourcePatch.width = diameter;
+      sourcePatch.height = diameter;
+    }
+    if (warpedPatch.width !== diameter || warpedPatch.height !== diameter) {
+      warpedPatch.width = diameter;
+      warpedPatch.height = diameter;
+    }
+
+    const left = Math.round(centerX - radius);
+    const top = Math.round(centerY - radius);
+    sourcePatchContext.clearRect(0, 0, diameter, diameter);
+    sourcePatchContext.drawImage(buffer, left, top, diameter, diameter, 0, 0, diameter, diameter);
+    const patchCenter = diameter / 2;
+    const gridSize = 20;
+    const gridStep = diameter / gridSize;
+
+    // Map a cropped patch as a mesh instead of reading pixels back. This keeps
+    // the refraction working in file:// previews, where getImageData is blocked.
+    const refract = (x, y) => {
+      const nx = (x - patchCenter) / radius;
+      const ny = (y - patchCenter) / radius;
+      const distance = Math.min(1, Math.sqrt(nx * nx + ny * ny));
+      const falloff = 1 - distance;
+      // Keep the radial map monotonic: stronger sampling toward the center
+      // creates a clear glass-lens bend without folding the image into a dark spot.
+      const sourceRadius = Math.max(0, distance - 0.3 * Math.sin(Math.PI * distance));
+      const angle = Math.atan2(ny, nx) + 0.12 * falloff * falloff;
+      return {
+        x: patchCenter + Math.cos(angle) * sourceRadius * radius,
+        y: patchCenter + Math.sin(angle) * sourceRadius * radius
+      };
+    };
+
+    const mapTriangle = (a, b, c) => {
+      const sourceA = refract(a.x, a.y);
+      const sourceB = refract(b.x, b.y);
+      const sourceC = refract(c.x, c.y);
+      const denominator = (sourceA.x - sourceB.x) * (sourceA.y - sourceC.y)
+        - (sourceA.x - sourceC.x) * (sourceA.y - sourceB.y);
+      if (Math.abs(denominator) < 0.001) return;
+
+      const affine = (s0, s1, s2, d0, d1, d2) => ({
+        first: ((d0 - d1) * (s0.y - s2.y) - (d0 - d2) * (s0.y - s1.y)) / denominator,
+        second: ((s0.x - s1.x) * (d0 - d2) - (s0.x - s2.x) * (d0 - d1)) / denominator,
+        offset: d0
+          - (((d0 - d1) * (s0.y - s2.y) - (d0 - d2) * (s0.y - s1.y)) / denominator) * s0.x
+          - (((s0.x - s1.x) * (d0 - d2) - (s0.x - s2.x) * (d0 - d1)) / denominator) * s0.y
+      });
+      const xMap = affine(sourceA, sourceB, sourceC, a.x, b.x, c.x);
+      const yMap = affine(sourceA, sourceB, sourceC, a.y, b.y, c.y);
+
+      warpedContext.save();
+      warpedContext.beginPath();
+      warpedContext.moveTo(a.x, a.y);
+      warpedContext.lineTo(b.x, b.y);
+      warpedContext.lineTo(c.x, c.y);
+      warpedContext.closePath();
+      warpedContext.clip();
+      warpedContext.setTransform(xMap.first, yMap.first, xMap.second, yMap.second, xMap.offset, yMap.offset);
+      warpedContext.drawImage(sourcePatch, 0, 0);
+      warpedContext.restore();
+    };
+
+    warpedContext.clearRect(0, 0, diameter, diameter);
+    warpedContext.save();
+    warpedContext.beginPath();
+    warpedContext.arc(patchCenter, patchCenter, radius, 0, Math.PI * 2);
+    warpedContext.clip();
+    for (let row = 0; row < gridSize; row += 1) {
+      for (let column = 0; column < gridSize; column += 1) {
+        const x = column * gridStep;
+        const y = row * gridStep;
+        const a = { x, y };
+        const b = { x: x + gridStep, y };
+        const c = { x: x + gridStep, y: y + gridStep };
+        const d = { x, y: y + gridStep };
+        mapTriangle(a, b, c);
+        mapTriangle(a, c, d);
+      }
+    }
+    warpedContext.restore();
+
+    // Fade the warped patch into the untouched frame so no cursor ring appears.
+    const edgeFade = warpedContext.createRadialGradient(patchCenter, patchCenter, radius * 0.82, patchCenter, patchCenter, radius);
+    edgeFade.addColorStop(0, 'rgba(255,255,255,1)');
+    edgeFade.addColorStop(1, 'rgba(255,255,255,0)');
+    warpedContext.globalCompositeOperation = 'destination-in';
+    warpedContext.fillStyle = edgeFade;
+    warpedContext.fillRect(0, 0, diameter, diameter);
+    warpedContext.globalCompositeOperation = 'source-over';
+    context.drawImage(warpedPatch, left, top);
+  };
+
+  const requestLens = () => {
+    if (!renderFrame) renderFrame = window.requestAnimationFrame(() => {
+      renderFrame = 0;
+      renderLens();
+    });
+  };
+
+  // Ease large wheel-driven time jumps toward the latest scroll position.
+  // This avoids serially stepping through fixed 0.1s increments while keeping
+  // the gesture reversible when the user scrolls back up.
+  const requestVideoSeek = () => {
+    if (seekFrame || video.seeking) return;
+    seekFrame = window.requestAnimationFrame(() => {
+      seekFrame = 0;
+      if (video.seeking) return;
+      const delta = targetTime - video.currentTime;
+      if (Math.abs(delta) <= 0.02) return;
+      const nextTime = Math.abs(delta) < 0.08
+        ? targetTime
+        : video.currentTime + delta * 0.32;
+      video.currentTime = nextTime;
+    });
+  };
+
+  const syncVideoToScroll = () => {
+    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+    if (reducedMotion.matches) {
+      targetTime = 0;
+      if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.02) {
+        video.currentTime = targetTime;
+      }
+      requestLens();
+      return;
+    }
+    const scrollRange = Math.max(1, hero.offsetHeight - window.innerHeight);
+    const endHold = Math.min(window.innerHeight * 0.45, scrollRange * 0.18);
+    const animationRange = Math.max(1, scrollRange - endHold);
+    const progress = clamp01(-hero.getBoundingClientRect().top / animationRange);
+    const lastFrameTime = Math.max(0, video.duration - 1 / 30);
+    targetTime = progress * lastFrameTime;
+    requestVideoSeek();
+    requestLens();
+  };
+
+  const requestVideoSync = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      syncVideoToScroll();
+    });
+  };
+
+  video.addEventListener('loadedmetadata', () => {
+    video.pause();
+    video.currentTime = 0;
+    requestVideoSync();
+  });
+  video.addEventListener('loadeddata', () => {
+    video.pause();
+    requestLens();
+    requestVideoSync();
+  });
+  video.addEventListener('seeked', () => {
+    requestLens();
+    if (!reducedMotion.matches && Math.abs(video.currentTime - targetTime) > 0.02) requestVideoSeek();
+  });
+  video.addEventListener('timeupdate', requestLens);
+  window.addEventListener('scroll', requestVideoSync, { passive: true });
+  window.addEventListener('resize', () => {
+    resizeLens();
+    requestVideoSync();
+  }, { passive: true });
+  stage.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    pointerInside = true;
+    const bounds = stage.getBoundingClientRect();
+    pointerX = clamp01((event.clientX - bounds.left) / bounds.width);
+    pointerY = clamp01((event.clientY - bounds.top) / bounds.height);
+    requestLens();
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const bounds = stage.getBoundingClientRect();
+    pointerX = clamp01((event.clientX - bounds.left) / bounds.width);
+    pointerY = clamp01((event.clientY - bounds.top) / bounds.height);
+    requestLens();
+  });
+  stage.addEventListener('pointerleave', () => {
+    pointerInside = false;
+    requestLens();
+  });
+
+  resizeLens();
+  requestVideoSync();
+})();
+
+// Hold the project intro full-screen, then expand a centered black circle into the MOLLY section.
+(() => {
+  const intro = document.querySelector('[data-molly-project-intro]');
+  const wipe = intro?.querySelector('[data-molly-project-wipe]');
+  if (!intro || !wipe) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  const clamp01 = value => Math.max(0, Math.min(1, value));
+  const easeInOut = value => {
+    const t = clamp01(value);
     return t * t * (3 - 2 * t);
   };
-  let frameRequest = 0;
 
-  const updateSequence = () => {
-    frameRequest = 0;
-    const rect = hero.getBoundingClientRect();
-    const scrollableDistance = Math.max(1, hero.offsetHeight - window.innerHeight);
-    const progress = clamp01(-rect.top / scrollableDistance);
-    const startOut = smoothstep(.2, .48, progress);
-    const middleIn = smoothstep(.22, .48, progress);
-    const middleOut = smoothstep(.6, .91, progress);
+  const renderWipe = () => {
+    frame = 0;
+    if (reducedMotion.matches) {
+      wipe.style.setProperty('--molly-project-radius', '0px');
+      intro.style.setProperty('--molly-project-title-opacity', '1');
+      intro.style.setProperty('--molly-project-title-shift', '0px');
+      intro.style.setProperty('--molly-project-label-opacity', '0');
+      return;
+    }
 
-    startFrame.style.opacity = String(1 - startOut);
-    middleFrame.style.opacity = String(middleIn * (1 - middleOut));
-    endFrame.style.opacity = String(smoothstep(.62, .92, progress));
+    const scrollRange = Math.max(1, intro.offsetHeight - window.innerHeight);
+    const progress = clamp01(-intro.getBoundingClientRect().top / scrollRange);
+    const expansion = easeInOut((progress - 0.08) / 0.70);
+    const height = window.innerHeight;
+    const circleCenterY = height * 0.5;
+    const radius = Math.hypot(window.innerWidth * 0.5, Math.max(circleCenterY, height - circleCenterY)) + 30;
+    const titleFade = easeInOut((progress - 0.04) / 0.20);
+    const labelFadeIn = easeInOut((progress - 0.32) / 0.16);
+    const labelFadeOut = 1 - easeInOut((progress - 0.88) / 0.12);
+
+    wipe.style.setProperty('--molly-project-radius', `${radius * expansion}px`);
+    intro.style.setProperty('--molly-project-title-opacity', String(1 - titleFade));
+    intro.style.setProperty('--molly-project-title-shift', `${-14 * titleFade}px`);
+    intro.style.setProperty('--molly-project-label-opacity', String(labelFadeIn * labelFadeOut));
   };
 
-  const requestSequenceUpdate = () => {
-    if (!frameRequest) frameRequest = window.requestAnimationFrame(updateSequence);
+  const requestRender = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(renderWipe);
   };
 
-  window.addEventListener('scroll', requestSequenceUpdate, { passive: true });
-  window.addEventListener('resize', requestSequenceUpdate, { passive: true });
-  requestSequenceUpdate();
+  window.addEventListener('scroll', requestRender, { passive: true });
+  window.addEventListener('resize', requestRender, { passive: true });
+  reducedMotion.addEventListener?.('change', requestRender);
+  renderWipe();
+})();
 
-  if (glow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hero.addEventListener('pointermove', (event) => {
-      const bounds = hero.getBoundingClientRect();
-      const x = (event.clientX / window.innerWidth - .5) * 8;
-      const y = (event.clientY / window.innerHeight - .5) * 8;
-      frames.forEach((frame) => {
-        const depth = Number.parseFloat(getComputedStyle(frame).getPropertyValue('--depth')) || 1;
-        frame.style.setProperty('--pointer-x', `${-x * depth}px`);
-        frame.style.setProperty('--pointer-y', `${-y * depth}px`);
-      });
-      glow.style.setProperty('--glow-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
-      glow.style.setProperty('--glow-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
-    }, { passive: true });
+// Reveal the fixed back-to-top control after About enters the viewport.
+(() => {
+  const button = document.querySelector('[data-back-to-top]');
+  const about = document.querySelector('#about');
+  if (!button || !about) return;
 
-    hero.addEventListener('pointerleave', () => {
-      frames.forEach((frame) => {
-        frame.style.setProperty('--pointer-x', '0px');
-        frame.style.setProperty('--pointer-y', '0px');
-      });
-      glow.style.setProperty('--glow-x', '50%');
-      glow.style.setProperty('--glow-y', '48%');
-    }, { passive: true });
-  }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  const updateVisibility = () => {
+    frame = 0;
+    const shouldShow = window.scrollY > 0 && about.getBoundingClientRect().top <= window.innerHeight * 0.82;
+    button.classList.toggle('is-visible', shouldShow);
+    button.setAttribute('aria-hidden', String(!shouldShow));
+    button.tabIndex = shouldShow ? 0 : -1;
+  };
+  const scheduleUpdate = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(updateVisibility);
+  };
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  button.addEventListener('click', () => {
+    if (reducedMotion.matches) window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  updateVisibility();
+})();
+
+// Show contact details in an in-page popup instead of navigating away.
+(() => {
+  const dialog = document.querySelector('#contact-hub-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+
+  const value = dialog.querySelector('[data-contact-dialog-value]');
+  const details = {
+    mail: 'ckrgksehdwn@naver.com',
+    phone: '010-5161-3161',
+    portfolio: 'PDF 준비중'
+  };
+
+  document.querySelectorAll('[data-contact-open]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const content = details[trigger.dataset.contactOpen];
+      if (!content) return;
+      value.textContent = content;
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelectorAll('[data-contact-close]').forEach(button => {
+    button.addEventListener('click', () => dialog.close());
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
 })();

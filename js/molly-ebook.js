@@ -5,11 +5,13 @@
     const editions = {
         brand: {
             pages: [
-                'MOLLY 브랜드 프로젝트 메인 표지', '프로젝트 백그라운드', 'SWOT 분석', '페르소나', '로고 가이드',
+                'MOLLY 브랜드 북 표지', '프로젝트 백그라운드', 'SWOT 분석', '페르소나', '로고 가이드',
                 '멜론 케이크와 패키지', '에코백과 지갑 목업', '파우치 목업', '크록스 목업', '반팔 티셔츠 목업',
                 '후드 목업', '머그컵 목업', '요정 접시 목업', '키보드 목업'
             ],
-            url: index => './images/molly-ebook/page-' + String(index + 1).padStart(2, '0') + '.png'
+            url: index => index === 0
+                ? './images/molly-ebook/page-01.png'
+                : './images/molly-ebook/page-' + String(index + 1).padStart(2, '0') + '.png'
         },
         guide: {
             pages: [
