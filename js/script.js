@@ -118,11 +118,11 @@ const initPortfolioCarousel = (carousel, slides) => {
 };
 
 const cardNewsSlides = [
-  { src: './images/card-news/01.png', alt: '밤거리에서 이어폰을 듣는 인물과 음악 플레이어 그래픽을 담은 카드뉴스 표지' },
-  { src: './images/card-news/02.png', alt: 'Hump Back의 음악과 친구들의 사진, 가사 메시지를 담은 카드뉴스 2장' },
-  { src: './images/card-news/03.png', alt: 'SUPER BEAVER의 곡과 가사 메시지를 담은 카드뉴스 3장' },
-  { src: './images/card-news/04.png', alt: '밴드 음악과 공연 사진, 가사 메시지를 담은 카드뉴스 4장' },
-  { src: './images/card-news/05.png', alt: 'Mrs. GREEN APPLE의 곡과 음악 이미지를 담은 카드뉴스 5장' }
+  { src: './images/card-news/01.png', alt: '이삭토스트 메뉴 추천 카드뉴스 표지, 4년 차 알바생 순채 PICK TOP4' },
+  { src: './images/card-news/02.png', alt: '잠봉 치즈 베이글 메뉴와 재료를 소개하는 카드뉴스' },
+  { src: './images/card-news/03.png', alt: '리얼 칠리 새우 메뉴와 재료를 소개하는 카드뉴스' },
+  { src: './images/card-news/04.png', alt: '리얼 양념 치킨 메뉴와 재료를 소개하는 카드뉴스' },
+  { src: './images/card-news/05.png', alt: '계란후라이 스페셜 메뉴와 재료를 소개하는 카드뉴스' }
 ];
 
 initPortfolioCarousel(document.querySelector('#artwork .card-news-carousel'), cardNewsSlides);
