@@ -141,10 +141,9 @@ const initAboutFileCarousel = () => {
 
   const slides = [...carousel.querySelectorAll('[data-file-slide]')];
   const count = carousel.querySelector('[data-file-current]');
-  const toggle = carousel.querySelector('[data-file-toggle]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = 0;
-  let autoplayEnabled = !reducedMotion.matches;
+  let autoplayEnabled = false;
   let isInView = true;
   let timer = null;
   let isAnimating = false;
@@ -161,13 +160,6 @@ const initAboutFileCarousel = () => {
     timer = window.setTimeout(() => {
       showSlide(activeIndex + 1);
     }, 7000);
-  };
-
-  const updateToggle = () => {
-    const isPlaying = autoplayEnabled;
-    toggle.setAttribute('aria-label', isPlaying ? '자동 넘김 일시정지' : '자동 넘김 재생');
-    toggle.title = isPlaying ? '자동 넘김 일시정지' : '자동 넘김 재생';
-    toggle.querySelector('span').textContent = isPlaying ? 'Ⅱ' : '▶';
   };
 
   const showSlide = (index) => {
@@ -215,17 +207,10 @@ const initAboutFileCarousel = () => {
     });
   });
 
-  toggle.addEventListener('click', () => {
-    autoplayEnabled = !autoplayEnabled;
-    updateToggle();
-    syncTimer();
-  });
-
   carousel.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     if (isAnimating) return;
     autoplayEnabled = false;
-    updateToggle();
     showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
   });
 
@@ -239,7 +224,6 @@ const initAboutFileCarousel = () => {
     const deltaY = event.clientY - pointerStart.y;
     if (!isAnimating && Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
       autoplayEnabled = false;
-      updateToggle();
       showSlide(activeIndex + (deltaX < 0 ? 1 : -1));
     }
     pointerStart = null;
@@ -255,7 +239,6 @@ const initAboutFileCarousel = () => {
     observer.observe(carousel);
   }
 
-  updateToggle();
   showSlide(0);
 };
 
