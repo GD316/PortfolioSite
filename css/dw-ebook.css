@@ -17,14 +17,15 @@
 .dw-ebook__book {
   position: relative;
   isolation: isolate;
-  width: min(100%, calc((min(72dvh, 900px)) * var(--page-ratio, 1.5)));
-  aspect-ratio: var(--page-ratio, 1.5);
+  width: min(100%, 980px);
+  aspect-ratio: 1684 / 1190;
   margin: 0 auto;
   background: #171318;
   box-shadow: 0 16px 46px #0008;
   touch-action: pan-y pinch-zoom;
 }
 .dw-ebook__page, .dw-ebook__sheet, .dw-ebook__sheet img { display: block; width: 100%; height: 100%; }
+.dw-ebook__page, .dw-ebook__sheet img { object-fit: contain; object-position: center; }
 .dw-ebook__page, .dw-ebook__sheet { position: absolute; inset: 0; object-fit: contain; background: #171318; }
 .dw-ebook__sheet { z-index: 1; pointer-events: none; transform-origin: left center; backface-visibility: hidden; }
 .dw-ebook__sheet[hidden] { display: none; }
@@ -40,7 +41,7 @@
 .dw-ebook__count strong { color: #f4eef0; }
 .dw-ebook__fullscreen { margin-left: 6px; }
 .dw-ebook__reader:fullscreen { display: grid; align-content: center; border-radius: 0; }
-.dw-ebook__reader:fullscreen .dw-ebook__book { width: min(96vw, calc((100dvh - 130px) * var(--page-ratio, 1.5))); }
+.dw-ebook__reader:fullscreen .dw-ebook__book { width: min(96vw, calc((100dvh - 130px) * 1.4151)); }
 @media (max-width: 600px) {
   .dw-ebook__main { padding: 14px; }
   .dw-ebook__heading { margin-bottom: 14px; }

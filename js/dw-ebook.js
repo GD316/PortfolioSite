@@ -32,18 +32,10 @@
   sheet.hidden = true;
 
   const pageNumber = index => String(index + 1).padStart(2, '0');
-  const setRatio = image => {
-    if (image.naturalWidth && image.naturalHeight) {
-      book.style.setProperty('--page-ratio', String(image.naturalWidth / image.naturalHeight));
-    }
-  };
   const show = index => {
     const entry = pages[index];
     page.src = entry.src;
     page.alt = entry.alt;
-    const measure = new Image();
-    measure.onload = () => { if (current === index) setRatio(measure); };
-    measure.src = entry.src;
   };
   const update = () => {
     previous.forEach(button => { button.disabled = current === 0; });
@@ -63,16 +55,16 @@
       const incoming = new Image();
       incoming.src = pages[target].src;
       await incoming.decode();
-      setRatio(incoming);
       if (!reducedMotion.matches && typeof sheet.animate === 'function') {
         const forward = direction > 0;
         sheetImage.src = forward ? pages[current].src : incoming.src;
+        await sheetImage.decode();
         if (forward) show(target);
         sheet.hidden = false;
         const flat = { transform: 'rotateY(0)', filter: 'brightness(1)' };
-        const turned = { transform: 'rotateY(-180deg)', filter: 'brightness(.86)' };
+        const turned = { transform: 'rotateY(-180deg)', filter: 'brightness(.85)' };
         await sheet.animate(forward ? [flat, turned] : [turned, flat], {
-          duration: 850,
+          duration: 1050,
           easing: 'cubic-bezier(.48,.04,.24,1)',
           fill: 'both'
         }).finished.catch(() => {});
