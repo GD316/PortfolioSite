@@ -2243,6 +2243,18 @@ footer.site-footer {
 #artwork .title { border-color: rgba(221, 229, 236, .2); }
 #artwork .portfolio-grid + .portfolio-grid { margin-top: clamp(28px, 4vw, 48px); }
 #artwork .portfolio-item:nth-child(even) { margin-top: 0; }
+#artwork .poster-preview { display: block; overflow: hidden; cursor: zoom-in; }
+#artwork .portfolio-item:hover .poster-preview { transform: none; }
+#artwork .poster-preview:focus-visible { outline: 2px solid #eef0f2; outline-offset: 4px; }
+.poster-viewer { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 12px; border: 1px solid #74818b; border-radius: 12px; background: #202a34; color: #eef0f2; }
+.poster-viewer::backdrop { background: rgb(10 13 16 / .82); }
+.poster-viewer form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.poster-viewer button { padding: 8px 14px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.poster-viewer img { display: block; width: auto; max-width: 100%; max-height: calc(100dvh - 104px); margin-inline: auto; object-fit: contain; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .poster-preview img { transition: transform .24s ease; }
+    .poster-preview:hover img { transform: scale(1.03); }
+}
 #artwork .title h2,
 #artwork .section-label { color: #eef0f2; }
 #artwork .portfolio-item .card-visual.media-placeholder {
