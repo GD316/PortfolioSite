@@ -2241,6 +2241,8 @@ footer.site-footer {
     background: #202a34;
 }
 #artwork .title { border-color: rgba(221, 229, 236, .2); }
+#artwork .portfolio-grid + .portfolio-grid { margin-top: clamp(28px, 4vw, 48px); }
+#artwork .portfolio-item:nth-child(even) { margin-top: 0; }
 #artwork .title h2,
 #artwork .section-label { color: #eef0f2; }
 #artwork .portfolio-item .card-visual.media-placeholder {

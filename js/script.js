@@ -631,17 +631,21 @@ shortsCards.forEach((shortsCard) => {
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
   const value = dialog.querySelector('[data-contact-dialog-value]');
+  const portfolioLink = dialog.querySelector('[data-contact-portfolio-link]');
   const details = {
     mail: 'ckrgksehdwn@naver.com',
-    phone: '010-5161-3161',
-    portfolio: 'PDF 준비중'
+    phone: '010-5161-3161'
   };
 
   document.querySelectorAll('[data-contact-open]').forEach(trigger => {
     trigger.addEventListener('click', () => {
-      const content = details[trigger.dataset.contactOpen];
-      if (!content) return;
-      value.textContent = content;
+      const type = trigger.dataset.contactOpen;
+      const isPortfolio = type === 'portfolio';
+      const content = details[type];
+      if (!isPortfolio && !content) return;
+      value.hidden = isPortfolio;
+      portfolioLink.hidden = !isPortfolio;
+      value.textContent = content ?? '';
       dialog.showModal();
     });
   });
