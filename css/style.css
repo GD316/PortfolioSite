@@ -2246,7 +2246,7 @@ footer.site-footer {
 #artwork .poster-preview { display: block; overflow: hidden; cursor: zoom-in; }
 #artwork .portfolio-item:hover .poster-preview { transform: none; }
 #artwork .poster-preview:focus-visible { outline: 2px solid #eef0f2; outline-offset: 4px; }
-.poster-viewer { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 12px; border: 1px solid #74818b; border-radius: 12px; background: #202a34; color: #eef0f2; }
+.poster-viewer { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 12px; border: 1px solid #74818b; border-radius: 12px; background: #202a34; color: #eef0f2; }
 .poster-viewer::backdrop { background: rgb(10 13 16 / .82); }
 .poster-viewer form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
 .poster-viewer button { padding: 8px 14px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
